@@ -7,7 +7,7 @@ export interface Food {
   isLiquid: boolean;
   isPublic: boolean;
   userId: number;
-  ingredientList: IngredientWhithQuantity[];
+  ingredients: IngredientWhithQuantity[];
 }
 
 export interface IngredientWhithQuantity extends Ingredient {
