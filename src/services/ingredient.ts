@@ -53,12 +53,12 @@ ingredientService.getList = async (userId: number, includePublic: boolean) => {
   try {
     if (includePublic) {
       const ingredientList: unknown = await Ingredient.findAll({
-        where: { userId },
+        where: { [Op.or]: [{ userId }, { isPublic: true }] },
       });
       return ingredientList as IngredientType[];
     }
     const ingredientList: unknown = await Ingredient.findAll({
-      where: { userId: userId, isPublic: false },
+      where: { userId: userId },
     });
     return ingredientList as IngredientType[];
   } catch (error) {
